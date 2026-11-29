@@ -1,44 +1,34 @@
-# Check Leak
+# Check Leak — 1.0.0
 
-Tableau de bord français d'audit individuel, responsive et sans dépendances. Aucun serveur de collecte ni historique persistant.
+Première version stable du périmètre d’audit individuel. Les versions de développement précédentes étaient étiquetées V1.1 et V1.2 ; la numérotation officielle commence à 1.0.0.
 
 ## Démarrage
 
-Ouvrir `index.html` sur un hébergement HTTPS. En local, `python -m http.server 8000` puis ouvrir `http://localhost:8000` (contexte sécurisé local). Pour GitHub Pages : Settings → Pages → Deploy from a branch → main / (root). L'activation de Pages n'est pas automatique.
+Servir `index.html`, `app.js` et `style.css` ensemble en HTTPS. En local : `python -m http.server 8000`, puis `http://localhost:8000`. Aucun build, compte ni clé requis pour les contrôles intégrés.
 
-## Fonctions
+## Fonctionnalités
 
-- Email : validation syntaxique locale, accès séparé aux notifications HIBP avec vérification par le service externe.
-- Téléphone : contrôle de forme international, aucune recherche de titulaire ou de fuite.
-- Mot de passe ancien ou candidat : contrôle Pwned Passwords par k-anonymat, SHA-1 local, cinq caractères de préfixe transmis, padding, timeout et gestion d'erreur. Aucun secret complet transmis. Ne pas saisir un secret actuellement utilisé.
-- Checklist de remédiation, progression, export TXT sans coordonnées ni secrets, effacement de session.
+- Validation syntaxique locale des emails et numéros (pas de vérification d’existence, d’identité, de fuite ou de propriétaire).
+- Pwned Passwords : contrôle des anciens secrets et candidats par préfixe SHA-1 de cinq caractères, padding, délai maximal, annulation et refus des redirections. Ne jamais saisir de secret actuellement utilisé.
+- Générateur local de secrets, 16–64 caractères, échantillonnage sans biais, copie facultative.
+- Audit DNS public MX, SPF, DMARC, DS : consentement, requêtes Google Public DNS portant uniquement sur le nom de domaine, sans ECS. Résultats indicatifs, non exhaustifs.
+- Liens HIBP pour la vérification d’adresse et la surveillance des domaines dont la propriété est confirmée chez le fournisseur ; abonnement potentiellement nécessaire.
+- Checklist, export TXT sans coordonnées, export et lecture locale de rapports JSON chiffrés AES-256-GCM, PBKDF2-SHA-256 (600 000 itérations), sel aléatoire 128 bits, nonce aléatoire 96 bits et authentification du format. Aucun mécanisme de récupération de la phrase secrète.
+- Guide d’incident et liens CERT-FR, CNIL, 17Cyber.
 
-## Architecture et limites
+## Sécurité et limites
 
-HTML/CSS/JS natifs, sans dépendance, base ou clé API. CSP restrictive sur les destinations réseau, pas de traceur. HTTPS requis pour Web Crypto. Le service externe reçoit les métadonnées réseau usuelles. La validation syntaxique ne confirme ni l'existence ni la propriété d'un identifiant. Aucune recherche de fuite email ou téléphone n'est effectuée automatiquement. Aucun profilage de tiers, annuaire inversé ou import de données brutes.
+HTML/CSS/JS natifs, scripts et styles séparés, CSP restrictive sans unsafe-inline ni unsafe-eval, aucun stockage persistant ni collecte applicative. Les fournisseurs externes reçoivent les métadonnées réseau usuelles. Le presse-papiers relève du système. Les rapports chiffrés n’incluent ni identifiants ni secrets. Ne pas traiter une absence de résultat comme une garantie de sécurité. Aucun profilage de tiers, annuaire inversé ou corpus de données volées.
+
+## Vérification
+
+18 scénarios synthétiques sur DOM simulé réussis : saisies valides et invalides, progression, absence d’identifiants dans le rapport, DNS, rejet d’une enveloppe invalide, effacement et CSP. Compilation syntaxique JavaScript réussie. Ces contrôles ne remplacent pas un test navigateur réel, un test cryptographique complet ni une vérification des services externes.
 
 ## Références
 
-- https://haveibeenpwned.com/api/v3 — documentation Pwned Passwords et recherches autorisées
-- https://www.cnil.fr/ — droits et protection des données
-- https://www.cybermalveillance.gouv.fr/ — remédiation
-- Le projet garinasset/leak-check a été examiné ; son schéma de données personnelles et son moteur de recherche n'ont pas été repris. Son dépôt ne fournit pas de corpus de fuites.
-
-## Vérification manuelle avant publication
-
-1. Ouvrir en HTTPS ; vérifier affichage mobile, clavier et labels.
-2. Essayer des formats synthétiques (email exemple.invalid, numéro fictif) puis des valeurs invalides.
-3. Vérifier un mot de passe de démonstration connu puis une valeur aléatoire ; vérifier la gestion du réseau hors ligne et l'effacement pendant une requête.
-4. Cocher/décocher les mesures ; exporter et vérifier l'absence de données saisies ; effacer la session.
-
-La présence de code dans GitHub ne prouve pas l'activation d'un hébergement ou l'exécution de ces tests.
-
-## Version 1.1
-
-Générateur de secrets local avec échantillonnage sans biais, longueur 16–64, affichage temporaire, copie facultative et contrôle Pwned Passwords. Les résultats positifs montrent le nombre d'occurrences. Guide de réponse aux incidents. Les requêtes obsolètes et redirections sont bloquées ; les champs sont effacés à la sortie de page. Le presse-papiers relève du système et n'est pas effacé automatiquement. Pas de service de recherche de personnes ni de stockage des identifiants.
-
-## Version 1.2
-
-Audit DNS public MX, SPF, DMARC et DS via Google Public DNS (HTTPS, consentement explicite et envoi du domaine seul, ECS désactivé). Contrôles indicatifs, aucun accès aux boîtes, aucune identification personnelle. Les résultats NXDOMAIN et les erreurs réseau ne doivent pas être interprétés comme une absence de fuite. Le module n'effectue pas de validation exhaustive de SPF, DMARC ou DNSSEC. HIBP assure séparément la vérification de propriété et la surveillance ; certaines fonctions exigent un abonnement. Sources : https://developers.google.com/speed/public-dns/docs/doh/json ; https://haveibeenpwned.com/Dashboard ; https://www.cert.cyber.gouv.fr/ ; https://www.cybermalveillance.gouv.fr/17cyber.
-
-Validation de cette version : compilation syntaxique JavaScript réussie, dix scénarios synthétiques de validation/analyse DNS réussis. Pas de test navigateur complet ni de vérification réseau réelle à ce stade.
+- https://haveibeenpwned.com/api/v3
+- https://developers.google.com/speed/public-dns/docs/doh/json
+- https://www.cert.cyber.gouv.fr/
+- https://www.cybermalveillance.gouv.fr/
+- https://www.cnil.fr/
+- garinasset/leak-check : examiné, non intégré ; aucun corpus de données personnelles repris.
