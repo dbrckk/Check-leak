@@ -32,3 +32,7 @@ HTML/CSS/JS natifs, sans dépendance, base ou clé API. CSP restrictive sur les 
 4. Cocher/décocher les mesures ; exporter et vérifier l'absence de données saisies ; effacer la session.
 
 La présence de code dans GitHub ne prouve pas l'activation d'un hébergement ou l'exécution de ces tests.
+
+## Version 1.1
+
+Générateur de secrets local avec échantillonnage sans biais, longueur 16–64, affichage temporaire, copie facultative et contrôle Pwned Passwords. Les résultats positifs montrent le nombre d'occurrences. Guide de réponse aux incidents. Les requêtes obsolètes et redirections sont bloquées ; les champs sont effacés à la sortie de page. Le presse-papiers relève du système et n'est pas effacé automatiquement. Pas de service de recherche de personnes ni de stockage des identifiants.
