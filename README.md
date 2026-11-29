@@ -36,3 +36,9 @@ La présence de code dans GitHub ne prouve pas l'activation d'un hébergement ou
 ## Version 1.1
 
 Générateur de secrets local avec échantillonnage sans biais, longueur 16–64, affichage temporaire, copie facultative et contrôle Pwned Passwords. Les résultats positifs montrent le nombre d'occurrences. Guide de réponse aux incidents. Les requêtes obsolètes et redirections sont bloquées ; les champs sont effacés à la sortie de page. Le presse-papiers relève du système et n'est pas effacé automatiquement. Pas de service de recherche de personnes ni de stockage des identifiants.
+
+## Version 1.2
+
+Audit DNS public MX, SPF, DMARC et DS via Google Public DNS (HTTPS, consentement explicite et envoi du domaine seul, ECS désactivé). Contrôles indicatifs, aucun accès aux boîtes, aucune identification personnelle. Les résultats NXDOMAIN et les erreurs réseau ne doivent pas être interprétés comme une absence de fuite. Le module n'effectue pas de validation exhaustive de SPF, DMARC ou DNSSEC. HIBP assure séparément la vérification de propriété et la surveillance ; certaines fonctions exigent un abonnement. Sources : https://developers.google.com/speed/public-dns/docs/doh/json ; https://haveibeenpwned.com/Dashboard ; https://www.cert.cyber.gouv.fr/ ; https://www.cybermalveillance.gouv.fr/17cyber.
+
+Validation de cette version : compilation syntaxique JavaScript réussie, dix scénarios synthétiques de validation/analyse DNS réussis. Pas de test navigateur complet ni de vérification réseau réelle à ce stade.
